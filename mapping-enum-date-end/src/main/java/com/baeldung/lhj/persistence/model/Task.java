@@ -20,7 +20,7 @@ import jakarta.persistence.ManyToOne;
 @Entity
 public class Task {
     @Column(name = "uuid", unique = true, nullable = false, updatable = false)
-    private final String uuid = UUID.randomUUID()
+    private String uuid = UUID.randomUUID()
         .toString();
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

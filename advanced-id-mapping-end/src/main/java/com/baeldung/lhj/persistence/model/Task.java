@@ -21,7 +21,7 @@ public class Task {
 
     @NaturalId
     @Column(name = "uuid", unique = true, nullable = false, updatable = false)
-    private final String uuid = UUID.randomUUID()
+    private String uuid = UUID.randomUUID()
         .toString();
 
     @Column(name = "name")
