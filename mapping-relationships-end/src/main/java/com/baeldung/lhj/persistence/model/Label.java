@@ -44,7 +44,7 @@ public class Label {
 
     @Override
     public String toString() {
-        return "Worker [id=" + id + ", name=" + name + "]";
+        return "Label [id=" + id + ", name=" + name + "]";
     }
 
 }
