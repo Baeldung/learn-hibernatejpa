@@ -44,7 +44,7 @@ public class DefaultCampaignRepository implements CampaignRepository {
                 .createQuery("SELECT c FROM Campaign c WHERE c.code = ?1 AND c.name = ?2", Campaign.class)
                 .setParameter(1, code)
                 .setParameter(2, name)
-                .getSingleResult();
+                .getSingleResultOrNull();
             return Optional.ofNullable(result);
         }
     }

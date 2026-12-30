@@ -15,14 +15,12 @@ import com.baeldung.lhj.persistence.repository.CampaignRepository;
 import com.baeldung.lhj.persistence.repository.TaskRepository;
 import com.baeldung.lhj.persistence.repository.WorkerRepository;
 
-import jakarta.persistence.NoResultException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertIterableEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ExtendWith(CloseResourcesExtension.class)
@@ -127,9 +125,7 @@ class JPQLUnitTest {
     public void givenCampaignWithNoTask_whenDeleteCampaignsWithoutTasksCalled_thenCampaignDeleted() {
         campaignRepository.deleteCampaignsWithoutTasks();
 
-        assertThrows(NoResultException.class, () -> {
-            campaignRepository.findByCodeAndName("C3", "Campaign 3");
-        });
+        assertTrue(campaignRepository.findByCodeAndName("C3", "Campaign 3").isEmpty());
     }
    
 }
